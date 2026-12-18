@@ -3,102 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portofolio Video Editing</title>
-    
-    <!-- Favicon -->
+    <title>Portofolio Video Editing - MistrPython</title>
     <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
-    
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            background: #0a0a0a; 
-            color: #fff; 
-            font-family: 'Segoe UI', Arial, sans-serif; 
-            min-height: 100vh; 
-            padding: 40px 20px; 
-        }
-        h1 { 
-            text-align: center; 
-            color: #00ff88; 
-            margin-bottom: 10px; 
-            font-size: 2.5em; 
-        }
-        .subtitle { 
-            text-align: center; 
-            color: #888; 
-            margin-bottom: 40px; 
-        }
-        .video-container { 
-            max-width: 900px; 
-            margin: 0 auto 40px; 
-            background: #1a1a1a; 
-            border-radius: 16px; 
-            overflow: hidden; 
-            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.15); 
-            border: 1px solid #333; 
-        }
-        .video-title { 
-            padding: 20px; 
-            background: #111; 
-            color: #00ff88; 
-            font-weight: bold; 
-            font-size: 1.2em; 
-        }
-        .video-wrapper { 
-            position: relative; 
-            width: 100%; 
-            padding-bottom: 56.25%; 
-            background: #000; 
-        }
-        .video-wrapper iframe { 
-            position: absolute; 
-            top: 0; left: 0; 
-            width: 100%; height: 100%; 
-            border: 0; 
-        }
-        .status { 
-            text-align: center; 
-            padding: 15px; 
-            background: #222; 
-            color: #00ff88; 
-            font-size: 0.9em; 
-        }
+        body { background:#0a0a0a; color:#fff; font-family:'Segoe UI',Arial,sans-serif; min-height:100vh; }
+
+        header { background:linear-gradient(135deg,#0a0a0a 0%,#1a2a1a 100%); padding:50px 20px; text-align:center; border-bottom:2px solid #00ff88; }
+        header h1 { font-size:2.6em; color:#00ff88; margin-bottom:8px; text-shadow:0 0 20px rgba(0,255,136,0.3); }
+        header p { color:#aaa; font-size:1.1em; }
+
+        nav { background:#111; padding:15px; text-align:center; position:sticky; top:0; z-index:100; border-bottom:1px solid #222; }
+        nav button { background:transparent; color:#888; border:1px solid #333; padding:8px 20px; margin:0 5px; border-radius:20px; cursor:pointer; transition:all 0.3s; }
+        nav button:hover, nav button.active { background:#00ff88; color:#000; border-color:#00ff88; }
+
+        .container { max-width:1400px; margin:0 auto; padding:40px 20px; }
+
+        /* GRID 3 KOLOM */
+        .video-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:25px; align-items:start; }
+
+        .video-card { background:#1a1a1a; border-radius:14px; overflow:hidden; border:1px solid #333; transition:transform 0.3s, box-shadow 0.3s; }
+        .video-card:hover { transform:translateY(-5px); box-shadow:0 15px 40px rgba(0,255,136,0.2); border-color:#00ff88; }
+        .video-title { padding:16px; background:#111; color:#00ff88; font-weight:bold; font-size:1em; }
+
+        /* Regular 16:9 */
+        .video-wrapper { position:relative; width:100%; padding-bottom:56.25%; background:#000; }
+        .video-wrapper iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
+
+        /* Shorts 9:16 portrait */
+        .video-wrapper.shorts { padding-bottom:177.78%; }
+
+        .video-meta { padding:12px 16px; background:#222; color:#00ff88; font-size:0.85em; display:flex; justify-content:space-between; align-items:center; }
+        .platform-tag { padding:4px 12px; border-radius:12px; font-size:0.8em; font-weight:bold; }
+        .youtube { background:#ff0000; color:white; }
+        .shorts { background:#ff0033; color:white; }
+
+        .about { background:#111; padding:50px 20px; text-align:center; margin-top:40px; }
+        .about h2 { color:#00ff88; margin-bottom:15px; }
+        .skills { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:20px; }
+        .skill { background:#003322; color:#00ff88; padding:8px 16px; border-radius:20px; font-size:0.9em; }
+
+        footer { background:#000; padding:35px 20px; text-align:center; border-top:1px solid #222; }
+        footer a { color:#00ff88; text-decoration:none; margin:0 12px; }
+        footer a:hover { text-decoration:underline; }
+
+        /* RESPONSIVE */
+        @media (max-width:1024px){ .video-grid{ grid-template-columns:repeat(2,1fr);} }
+        @media (max-width:640px){ .video-grid{ grid-template-columns:1fr;} header h1{font-size:1.8em;} }
     </style>
 </head>
 <body>
 
-    <h1>🎬 Portofolio Video Editing</h1>
-    <p class="subtitle">Karya video editing terbaik</p>
+    <header>
+        <h1>🎬 MistrPython</h1>
+        <p>Video Editor & Content Creator</p>
+    </header>
 
-    <!-- ============ VIDEO 1 ============ -->
-    <div class="video-container">
-        <div class="video-title">Project 1: Your Cells Don't Look Like This (PBS)</div>
-        <div class="video-wrapper">
-            <iframe 
-                src="https://www.youtube.com/embed/08qlns-fS5o?rel=0&modestbranding=1" 
-                title="YouTube video player" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                referrerpolicy="strict-origin-when-cross-origin" 
-                allowfullscreen>
-            </iframe>
+    <nav>
+        <button class="active" onclick="filterVideos('all', this)">Semua</button>
+        <button onclick="filterVideos('long', this)">Long-form</button>
+        <button onclick="filterVideos('shorts', this)">Shorts</button>
+    </nav>
+
+    <div class="container">
+        <div class="video-grid" id="videoGrid">
+
+            <!-- 1 -->
+            <div class="video-card" data-type="long">
+                <div class="video-title">Your Cells Don't Look Like This (PBS)</div>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/08qlns-fS5o?rel=0&modestbranding=1" allowfullscreen></iframe></div>
+                <div class="video-meta"><span>✅ Color Grading</span><span class="platform-tag youtube">YouTube</span></div>
+            </div>
+
+            <!-- 2 -->
+            <div class="video-card" data-type="long">
+                <div class="video-title">Letting 15 Strangers Edit This Video (Bog)</div>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/9hPiS1gTjf8?rel=0&modestbranding=1" allowfullscreen></iframe></div>
+                <div class="video-meta"><span>✅ Meme Edit</span><span class="platform-tag youtube">YouTube</span></div>
+            </div>
+
+            <!-- 3 -->
+            <div class="video-card" data-type="long">
+                <div class="video-title">Project 3 — Ganti Judul</div>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/7hUD0bV8C9U?rel=0&modestbranding=1" allowfullscreen></iframe></div>
+                <div class="video-meta"><span>✅ Editing</span><span class="platform-tag youtube">YouTube</span></div>
+            </div>
+
+            <!-- 4 -->
+            <div class="video-card" data-type="long">
+                <div class="video-title">Project 4 — Ganti Judul</div>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/DcSXsACTdCo?rel=0&modestbranding=1" allowfullscreen></iframe></div>
+                <div class="video-meta"><span>✅ Editing</span><span class="platform-tag youtube">YouTube</span></div>
+            </div>
+
+            <!-- 5 -->
+            <div class="video-card" data-type="long">
+                <div class="video-title">Project 5 — Ganti Judul</div>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/hm8hzN3qHaQ?rel=0&modestbranding=1" allowfullscreen></iframe></div>
+                <div class="video-meta"><span>✅ Editing</span><span class="platform-tag youtube">YouTube</span></div>
+            </div>
+
+            <!-- 6 -->
+            <div class="video-card" data-type="long">
+                <div class="video-title">Project 6 — Ganti Judul</div>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/3gFmiFbF_M8?rel=0&modestbranding=1" allowfullscreen></iframe></div>
+                <div class="video-meta"><span>✅ Editing</span><span class="platform-tag youtube">YouTube</span></div>
+            </div>
+
+            <!-- 7 -->
+            <div class="video-card" data-type="long">
+                <div class="video-title">Project 7 — Ganti Judul</div>
+                <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/KpLsK7LQaUc?rel=0&modestbranding=1" allowfullscreen></iframe></div>
+                <div class="video-meta"><span>✅ Editing</span><span class="platform-tag youtube">YouTube</span></div>
+            </div>
+
+            <!-- 8 = SHORTS (portrait) -->
+            <div class="video-card" data-type="shorts">
+                <div class="video-title">Shorts — Ganti Judul</div>
+                <div class="video-wrapper shorts"><iframe src="https://www.youtube.com/embed/vAFtxBW0n3A?rel=0&modestbranding=1" allowfullscreen></iframe></div>
+                <div class="video-meta"><span>⚡ Vertical</span><span class="platform-tag shorts">SHORTS</span></div>
+            </div>
+
         </div>
-        <div class="status">✅ Color Grading • Transitions • Sound Design</div>
     </div>
 
-    <!-- ============ VIDEO 2 ============ -->
-    <div class="video-container">
-        <div class="video-title">Project 2: Letting 15 Strangers Edit This YouTube Video (Bog)</div>
-        <div class="video-wrapper">
-            <iframe 
-                src="https://www.youtube.com/embed/9hPiS1gTjf8?rel=0&modestbranding=1" 
-                title="YouTube video player" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                referrerpolicy="strict-origin-when-cross-origin" 
-                allowfullscreen>
-            </iframe>
+    <section class="about">
+        <h2>💡 Tentang Saya</h2>
+        <p style="color:#aaa; max-width:600px; margin:0 auto;">Video editor dengan passion di storytelling, color grading, dan motion graphics.</p>
+        <div class="skills">
+            <span class="skill">DaVinci Resolve</span>
+            <span class="skill">Adobe Premiere</span>
+            <span class="skill">After Effects</span>
+            <span class="skill">CapCut</span>
+            <span class="skill">Color Grading</span>
         </div>
-        <div class="status">✅ Meme Editing • Green Screen • Comedic Timing</div>
-    </div>
+    </section>
+
+    <footer>
+        <p>📧 <a href="mailto:email@kamu.com">Email</a> |
+           📱 <a href="https://instagram.com/username">Instagram</a> |
+           ▶️ <a href="https://youtube.com/@channel">YouTube</a> |
+           💼 <a href="https://github.com/mistrpython-collab">GitHub</a></p>
+        <p style="color:#555; margin-top:15px;">© 2026 MistrPython Portfolio</p>
+    </footer>
+
+    <script>
+        function filterVideos(type, btn) {
+            document.querySelectorAll('.video-card').forEach(c => {
+                c.style.display = (type === 'all' || c.dataset.type === type) ? 'block' : 'none';
+            });
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+    </script>
 
 </body>
 </html>
