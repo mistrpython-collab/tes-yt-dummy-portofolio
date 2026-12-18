@@ -18,14 +18,9 @@
         nav button:hover, nav button.active { background:#00ff88; color:#000; border-color:#00ff88; }
 
         .container { max-width:1400px; margin:0 auto; padding:40px 20px; }
-
         .video-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:25px; align-items:flex-start; }
 
-        .video-card {
-            background:#1a1a1a; border-radius:14px; overflow:hidden; border:1px solid #333;
-            transition:transform 0.3s, box-shadow 0.3s;
-            flex:0 0 calc(33.333% - 17px); max-width:420px;
-        }
+        .video-card { background:#1a1a1a; border-radius:14px; overflow:hidden; border:1px solid #333; transition:transform 0.3s, box-shadow 0.3s; flex:0 0 calc(33.333% - 17px); max-width:420px; }
         .video-card:hover { transform:translateY(-5px); box-shadow:0 15px 40px rgba(0,255,136,0.2); border-color:#00ff88; }
         .video-title { padding:16px; background:#111; color:#00ff88; font-weight:bold; font-size:1em; }
 
@@ -33,12 +28,12 @@
         .video-wrapper { position:relative; width:100%; aspect-ratio:16/9; background:#000; overflow:hidden; }
         .video-wrapper iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
 
-        /* Vertical 9:16 (Shorts) */
+        /* Shorts 9:16 */
         .video-wrapper.vertical { aspect-ratio:9/16; }
 
-        /* TIKTOK: crop white border bawah dengan iframe lebih tinggi, anchor atas */
-        .video-wrapper.tiktok { aspect-ratio:9/16; }
-        .video-wrapper.tiktok iframe { height:112%; top:0; }
+        /* TIKTOK: full, crop white border */
+        .video-wrapper.tiktok { aspect-ratio:9/16; background:#000; }
+        .video-wrapper.tiktok iframe { top:0; height:155%; }
 
         .video-meta { padding:12px 16px; background:#222; color:#00ff88; font-size:0.85em; display:flex; justify-content:space-between; align-items:center; }
         .platform-tag { padding:4px 12px; border-radius:12px; font-size:0.8em; font-weight:bold; }
@@ -74,7 +69,6 @@
     <div class="container">
         <div class="video-grid" id="videoGrid">
 
-            <!-- ===== LONG-FORM ===== -->
             <div class="video-card" data-type="long">
                 <div class="video-title">Your Cells Don't Look Like This (PBS)</div>
                 <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/08qlns-fS5o?rel=0&modestbranding=1" allowfullscreen></iframe></div>
@@ -117,17 +111,17 @@
                 <div class="video-meta"><span>✅ Editing</span><span class="platform-tag youtube">YouTube</span></div>
             </div>
 
-            <!-- ===== SHORT (YouTube Shorts) ===== -->
+            <!-- YouTube Shorts -->
             <div class="video-card" data-type="short">
                 <div class="video-title">Shorts — Ganti Judul</div>
                 <div class="video-wrapper vertical"><iframe src="https://www.youtube.com/embed/vAFtxBW0n3A?rel=0&modestbranding=1" allowfullscreen></iframe></div>
                 <div class="video-meta"><span>⚡ Vertical</span><span class="platform-tag short">SHORT</span></div>
             </div>
 
-            <!-- ===== SHORT (TikTok) ===== -->
+            <!-- TikTok -->
             <div class="video-card" data-type="short">
                 <div class="video-title">Luvi Towercrane — Operator Crane Indonesia</div>
-                <div class="video-wrapper vertical tiktok">
+                <div class="video-wrapper tiktok">
                     <iframe src="https://www.tiktok.com/embed/v2/7711668775183076616" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
                 </div>
                 <div class="video-meta"><span>🏗️ POV • Extreme Height</span><span class="platform-tag tiktok">TikTok</span></div>
