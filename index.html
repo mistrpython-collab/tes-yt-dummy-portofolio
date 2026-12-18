@@ -31,9 +31,21 @@
         /* Shorts 9:16 */
         .video-wrapper.vertical { aspect-ratio:9/16; }
 
-        /* TIKTOK OFFICIAL EMBED - tanpa wrapper aspect-ratio */
-        .tiktok-embed-wrap { width:100%; background:#000; display:flex; justify-content:center; padding:0; }
-        .tiktok-embed-wrap blockquote { margin:0 !important; width:100% !important; max-width:325px !important; }
+        /* TIKTOK - diperbesar agar sama tinggi dengan Shorts */
+        .tiktok-embed-wrap {
+            width: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 760px;
+            overflow: hidden;
+        }
+        .tiktok-embed-wrap blockquote {
+            margin: 0 !important;
+            transform: scale(1.35);
+            transform-origin: top center;
+        }
 
         .video-meta { padding:12px 16px; background:#222; color:#00ff88; font-size:0.85em; display:flex; justify-content:space-between; align-items:center; }
         .platform-tag { padding:4px 12px; border-radius:12px; font-size:0.8em; font-weight:bold; }
@@ -69,7 +81,6 @@
     <div class="container">
         <div class="video-grid" id="videoGrid">
 
-            <!-- LONG-FORM -->
             <div class="video-card" data-type="long">
                 <div class="video-title">Your Cells Don't Look Like This (PBS)</div>
                 <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/08qlns-fS5o?rel=0&modestbranding=1" allowfullscreen></iframe></div>
@@ -119,13 +130,13 @@
                 <div class="video-meta"><span>⚡ Vertical</span><span class="platform-tag short">SHORT</span></div>
             </div>
 
-            <!-- TIKTOK OFFICIAL EMBED (tanpa white border!) -->
+            <!-- TikTok (diperbesar, sejajar Shorts) -->
             <div class="video-card" data-type="short">
                 <div class="video-title">Luvi Towercrane — Operator Crane Indonesia</div>
                 <div class="tiktok-embed-wrap">
                     <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@luvi.towercrane/video/7711668775183076616" data-video-id="7711668775183076616">
                         <section>
-                            <a target="_blank" title="Luvi Towercrane" href="https://www.tiktok.com/@luvi.towercrane/video/7711668775183076616">Luvi Towercrane — Operator Crane Indonesia</a>
+                            <a target="_blank" href="https://www.tiktok.com/@luvi.towercrane/video/7711668775183076616">Luvi Towercrane — Operator Crane Indonesia</a>
                         </section>
                     </blockquote>
                 </div>
@@ -166,7 +177,6 @@
         }
     </script>
 
-    <!-- TIKTOK OFFICIAL EMBED SCRIPT (WAJIB) -->
     <script async src="https://www.tiktok.com/embed.js"></script>
 
 </body>
