@@ -26,17 +26,18 @@
         .video-card:hover { transform:translateY(-5px); box-shadow:0 15px 40px rgba(0,255,136,0.2); border-color:#00ff88; }
         .video-title { padding:16px; background:#111; color:#00ff88; font-weight:bold; font-size:1em; }
 
-        /* Regular 16:9 */
+        /* YouTube 16:9 */
         .video-wrapper { position:relative; width:100%; padding-bottom:56.25%; background:#000; }
         .video-wrapper iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
 
-        /* Shorts 9:16 portrait */
-        .video-wrapper.shorts { padding-bottom:177.78%; }
+        /* Shorts/TikTok 9:16 portrait */
+        .video-wrapper.vertical { padding-bottom:177.78%; }
 
         .video-meta { padding:12px 16px; background:#222; color:#00ff88; font-size:0.85em; display:flex; justify-content:space-between; align-items:center; }
         .platform-tag { padding:4px 12px; border-radius:12px; font-size:0.8em; font-weight:bold; }
         .youtube { background:#ff0000; color:white; }
         .shorts { background:#ff0033; color:white; }
+        .tiktok { background:#000; color:#69c9d0; border:1px solid #ee1d52; }
 
         .about { background:#111; padding:50px 20px; text-align:center; margin-top:40px; }
         .about h2 { color:#00ff88; margin-bottom:15px; }
@@ -47,7 +48,6 @@
         footer a { color:#00ff88; text-decoration:none; margin:0 12px; }
         footer a:hover { text-decoration:underline; }
 
-        /* RESPONSIVE */
         @media (max-width:1024px){ .video-grid{ grid-template-columns:repeat(2,1fr);} }
         @media (max-width:640px){ .video-grid{ grid-template-columns:1fr;} header h1{font-size:1.8em;} }
     </style>
@@ -61,67 +61,75 @@
 
     <nav>
         <button class="active" onclick="filterVideos('all', this)">Semua</button>
-        <button onclick="filterVideos('long', this)">Long-form</button>
+        <button onclick="filterVideos('youtube', this)">YouTube</button>
         <button onclick="filterVideos('shorts', this)">Shorts</button>
+        <button onclick="filterVideos('tiktok', this)">TikTok</button>
     </nav>
 
     <div class="container">
         <div class="video-grid" id="videoGrid">
 
-            <!-- 1 -->
-            <div class="video-card" data-type="long">
+            <!-- ===== YOUTUBE LONG-FORM ===== -->
+            <div class="video-card" data-type="youtube">
                 <div class="video-title">Your Cells Don't Look Like This (PBS)</div>
                 <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/08qlns-fS5o?rel=0&modestbranding=1" allowfullscreen></iframe></div>
                 <div class="video-meta"><span>✅ Color Grading</span><span class="platform-tag youtube">YouTube</span></div>
             </div>
 
-            <!-- 2 -->
-            <div class="video-card" data-type="long">
+            <div class="video-card" data-type="youtube">
                 <div class="video-title">Letting 15 Strangers Edit This Video (Bog)</div>
                 <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/9hPiS1gTjf8?rel=0&modestbranding=1" allowfullscreen></iframe></div>
                 <div class="video-meta"><span>✅ Meme Edit</span><span class="platform-tag youtube">YouTube</span></div>
             </div>
 
-            <!-- 3 -->
-            <div class="video-card" data-type="long">
+            <div class="video-card" data-type="youtube">
                 <div class="video-title">Project 3 — Ganti Judul</div>
                 <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/7hUD0bV8C9U?rel=0&modestbranding=1" allowfullscreen></iframe></div>
                 <div class="video-meta"><span>✅ Editing</span><span class="platform-tag youtube">YouTube</span></div>
             </div>
 
-            <!-- 4 -->
-            <div class="video-card" data-type="long">
+            <div class="video-card" data-type="youtube">
                 <div class="video-title">Project 4 — Ganti Judul</div>
                 <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/DcSXsACTdCo?rel=0&modestbranding=1" allowfullscreen></iframe></div>
                 <div class="video-meta"><span>✅ Editing</span><span class="platform-tag youtube">YouTube</span></div>
             </div>
 
-            <!-- 5 -->
-            <div class="video-card" data-type="long">
+            <div class="video-card" data-type="youtube">
                 <div class="video-title">Project 5 — Ganti Judul</div>
                 <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/hm8hzN3qHaQ?rel=0&modestbranding=1" allowfullscreen></iframe></div>
                 <div class="video-meta"><span>✅ Editing</span><span class="platform-tag youtube">YouTube</span></div>
             </div>
 
-            <!-- 6 -->
-            <div class="video-card" data-type="long">
+            <div class="video-card" data-type="youtube">
                 <div class="video-title">Project 6 — Ganti Judul</div>
                 <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/3gFmiFbF_M8?rel=0&modestbranding=1" allowfullscreen></iframe></div>
                 <div class="video-meta"><span>✅ Editing</span><span class="platform-tag youtube">YouTube</span></div>
             </div>
 
-            <!-- 7 -->
-            <div class="video-card" data-type="long">
+            <div class="video-card" data-type="youtube">
                 <div class="video-title">Project 7 — Ganti Judul</div>
                 <div class="video-wrapper"><iframe src="https://www.youtube.com/embed/KpLsK7LQaUc?rel=0&modestbranding=1" allowfullscreen></iframe></div>
                 <div class="video-meta"><span>✅ Editing</span><span class="platform-tag youtube">YouTube</span></div>
             </div>
 
-            <!-- 8 = SHORTS (portrait) -->
+            <!-- ===== YOUTUBE SHORTS ===== -->
             <div class="video-card" data-type="shorts">
                 <div class="video-title">Shorts — Ganti Judul</div>
-                <div class="video-wrapper shorts"><iframe src="https://www.youtube.com/embed/vAFtxBW0n3A?rel=0&modestbranding=1" allowfullscreen></iframe></div>
+                <div class="video-wrapper vertical"><iframe src="https://www.youtube.com/embed/vAFtxBW0n3A?rel=0&modestbranding=1" allowfullscreen></iframe></div>
                 <div class="video-meta"><span>⚡ Vertical</span><span class="platform-tag shorts">SHORTS</span></div>
+            </div>
+
+            <!-- ===== TIKTOK ===== -->
+            <div class="video-card" data-type="tiktok">
+                <div class="video-title">Luvi Towercrane — Operator Crane Indonesia</div>
+                <div class="video-wrapper vertical">
+                    <iframe 
+                        src="https://www.tiktok.com/embed/v2/7711668775183076616" 
+                        allow="autoplay; encrypted-media; fullscreen; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="video-meta"><span>🏗️ POV • Extreme Height</span><span class="platform-tag tiktok">TikTok</span></div>
             </div>
 
         </div>
@@ -142,6 +150,7 @@
     <footer>
         <p>📧 <a href="mailto:email@kamu.com">Email</a> |
            📱 <a href="https://instagram.com/username">Instagram</a> |
+           🎵 <a href="https://tiktok.com/@username">TikTok</a> |
            ▶️ <a href="https://youtube.com/@channel">YouTube</a> |
            💼 <a href="https://github.com/mistrpython-collab">GitHub</a></p>
         <p style="color:#555; margin-top:15px;">© 2026 MistrPython Portfolio</p>
